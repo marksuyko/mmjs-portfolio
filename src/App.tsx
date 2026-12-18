@@ -947,7 +947,7 @@ export default function App() {
                 viewBox="0 0 24 24"
                 width="18"
                 height="18"
-                fill="#ffffff"
+                fill="currentColor"
                 style={{ flexShrink: 0, display: 'block' }}
                 aria-hidden="true"
               >
@@ -990,7 +990,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <p>© {new Date().getFullYear()} Mark Joshua Suyko. </p>
+        <p>© {new Date().getFullYear()} Mark Joshua Suyko. Built with React & Vite.</p>
       </footer>
     </div>
   );
