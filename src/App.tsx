@@ -990,7 +990,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <p>© {new Date().getFullYear()} Mark Joshua Suyko. Built with React & Vite.</p>
+        <p>© {new Date().getFullYear()} Mark Joshua Suyko. </p>
       </footer>
     </div>
   );
