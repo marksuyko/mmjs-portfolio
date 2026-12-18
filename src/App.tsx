@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
-// Make sure your photo is at src/assets/profile.jpg (or update the extension)
 import profileImg from './assets/profile.jpg';
 
-// All 6 Cebu Educational Tour photos & Certificate imported
 import tour1Img from './assets/tour1.jpg';
 import tour2Img from './assets/tour2.jpg';
 import tour3Img from './assets/tour3.jpg';
@@ -12,7 +10,6 @@ import tour5Img from './assets/tour5.jpg';
 import tour6Img from './assets/tour6.jpg';
 import certificateImg from './assets/certificate.jpg';
 
-// Additional Captured Moments photos (tour7 - tour12)
 import tour7Img from './assets/tour7.jpg';
 import tour8Img from './assets/tour8.jpg';
 import tour9Img from './assets/tour9.jpg';
@@ -119,7 +116,6 @@ const EDUC_TOUR_JOURNEY: TourStop[] = [
 
 const CERTIFICATE_IMAGE = certificateImg;
 
-// Photo Storage Gallery — only tour7 to tour12 (no duplicates from Experience!)
 const GALLERY_PHOTOS: GalleryPhoto[] = [
   { src: tour7Img, title: 'Anjo World Theme Park', caption: 'Belmont One, Cebu South Road, Upper Calajo-an, Minglanilla, Cebu' },
   { src: tour8Img, title: 'Vikings Luxury Buffet - SM City Cebu', caption: '2nd Floor North Wing, SM City Cebu, Juan Luna Ave Ext, Cebu City' },
@@ -163,7 +159,6 @@ const SKILLS: SkillCategory[] = [
   },
 ];
 
-// Leave empty for now — add projects here later and they'll automatically appear in a grid!
 const PROJECTS: Project[] = [];
 
 const NAV_ITEMS = [
@@ -182,7 +177,6 @@ export default function App() {
     return saved === 'light' ? 'light' : 'dark';
   });
 
-  // Active navbar indicator state + sliding measurement refs
   const [activeSection, setActiveSection] = useState<string>('home');
   const navRef = useRef<HTMLElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -192,10 +186,8 @@ export default function App() {
     opacity: 0,
   });
 
-  // Lightbox (click-to-expand image) state
   const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string; subtitle?: string } | null>(null);
 
-  // Loading screen states
   const [showLoader, setShowLoader] = useState(true);
   const [loaderExiting, setLoaderExiting] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
@@ -208,7 +200,6 @@ export default function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  // Smooth exit timing for the bigger split-M animation
   useEffect(() => {
     const exitTimer = setTimeout(() => {
       setLoaderExiting(true);
@@ -224,7 +215,6 @@ export default function App() {
     };
   }, []);
 
-  // Smooth percentage counter synced with the loading bar
   useEffect(() => {
     const duration = 2050;
     const startTime = performance.now();
@@ -245,7 +235,6 @@ export default function App() {
     return () => cancelAnimationFrame(frameId);
   }, []);
 
-  // Fast typing animation starts once the loader begins fading out
   useEffect(() => {
     if (!loaderExiting) return;
 
@@ -262,7 +251,6 @@ export default function App() {
     return () => clearInterval(timer);
   }, [loaderExiting]);
 
-  // Close lightbox with Escape key and lock background scroll
   useEffect(() => {
     if (!lightboxImage) return;
 
@@ -279,7 +267,6 @@ export default function App() {
     };
   }, [lightboxImage]);
 
-  // Smooth fade-in on BOTH scroll down and scroll up
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal-on-scroll');
     const observer = new IntersectionObserver(
@@ -303,7 +290,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Track which section is currently in view for the navbar indicator
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
       (el): el is HTMLElement => el !== null
@@ -328,7 +314,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Update the sliding indicator position whenever activeSection or window size changes
   useEffect(() => {
     const updateIndicator = () => {
       const activeEl = linkRefs.current[activeSection];
@@ -350,7 +335,6 @@ export default function App() {
     return () => window.removeEventListener('resize', updateIndicator);
   }, [activeSection]);
 
-  // Live animated background (interactive constellation particles)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -459,7 +443,6 @@ export default function App() {
 
   return (
     <div className="portfolio-container">
-      {/* Bigger Split-M Intro Loading Screen */}
       {showLoader && (
         <div className={`loader-overlay ${loaderExiting ? 'exit' : ''}`}>
           <div className="loader-logo-wrap">
@@ -499,7 +482,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Lightbox Modal (Click any company photo, certificate, or gallery photo to expand) */}
       {lightboxImage && (
         <div
           className="lightbox-overlay"
@@ -527,11 +509,9 @@ export default function App() {
 
       <canvas ref={canvasRef} className="bg-canvas" />
 
-      {/* Original Clean Navbar */}
       <header className="navbar">
         <a href="#home" className="logo">MJS.</a>
         <nav className="nav-links" ref={navRef}>
-          {/* Single smooth sliding underline indicator */}
           <span
             className="nav-indicator"
             style={{
@@ -610,7 +590,6 @@ export default function App() {
                 <a href="#contact" className="btn-secondary">Get in Touch</a>
               </div>
 
-              {/* Social Links Matching Dark Bordered Style */}
               <div className="hero-buttons hero-socials">
                 <a
                   href={FACEBOOK_URL}
@@ -654,7 +633,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Redesigned About Me Section */}
         <section id="about" className="about-section reveal-on-scroll">
           <div className="about-layout">
             <div className="about-media">
@@ -744,7 +722,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Experience / Cebu Educational Tour Journey Section (Click any photo to expand) */}
         <section id="experience" className="experience-section reveal-on-scroll">
           <span className="section-eyebrow">My Journey</span>
           <h2 className="section-title">Experience & Cebu Educ Tour</h2>
@@ -801,7 +778,6 @@ export default function App() {
             ))}
           </div>
 
-          {/* Cebu Educational Tour Certificate Card (Click to expand) */}
           <div className="certificate-card">
             <button
               type="button"
@@ -839,7 +815,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Dedicated Photo Storage Gallery Section */}
         <section id="gallery" className="gallery-section reveal-on-scroll">
           <span className="section-eyebrow">Photo Storage</span>
           <h2 className="section-title">Captured Moments</h2>

@@ -1,4 +1,3 @@
-/* ===== Bigger & Smoother Split-M Intro Loading Screen ===== */
 .loader-overlay {
   position: fixed;
   inset: 0;
@@ -95,7 +94,6 @@
   }
 }
 
-/* ===== Smooth Entrance After Loader ===== */
 .main-content {
   opacity: 0;
   transform: translateY(16px);
@@ -108,7 +106,6 @@
   transform: translateY(0);
 }
 
-/* ===== Enhanced Ultra-Smooth Scroll Fade-In (Down & Up) ===== */
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(28px) scale(0.985);
@@ -126,7 +123,6 @@
   filter: blur(0);
 }
 
-/* Live Background Canvas */
 .bg-canvas {
   position: fixed;
   top: 0;
@@ -143,7 +139,6 @@
   z-index: 1;
 }
 
-/* Navigation with Ultra-Smooth Sliding Indicator */
 .navbar {
   position: fixed;
   top: 0;
@@ -191,7 +186,6 @@
   color: var(--text-color);
 }
 
-/* Gliding underline indicator */
 .nav-indicator {
   position: absolute;
   bottom: 0;
@@ -211,7 +205,6 @@
   box-shadow: 0 0 8px rgba(15, 23, 42, 0.2);
 }
 
-/* Combined Dark/Light Toggle Switch */
 .theme-switch {
   position: relative;
   width: 60px;
@@ -279,7 +272,6 @@
   transform: translateX(28px);
 }
 
-/* Main Content */
 main {
   max-width: 1100px;
   margin: 0 auto;
@@ -290,7 +282,6 @@ section {
   padding: 6rem 0;
 }
 
-/* Hero Section */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -428,7 +419,6 @@ section {
   transform: translateY(-2px);
 }
 
-/* Profile Photo with Aesthetic Monochrome Background-Aligned Ring */
 .profile-wrapper {
   flex-shrink: 0;
   display: flex;
@@ -528,7 +518,6 @@ section {
   }
 }
 
-/* Section Titles */
 .section-title {
   font-size: 2rem;
   font-weight: 700;
@@ -543,7 +532,6 @@ section {
   margin-bottom: 2.5rem;
 }
 
-/* Redesigned About Me Section */
 .about-section {
   padding: 6rem 0;
 }
@@ -690,7 +678,6 @@ section {
   background: rgba(24, 119, 242, 0.14);
 }
 
-/* Clickable Photos + Expand Hint */
 .clickable-photo {
   position: relative;
   padding: 0;
@@ -721,7 +708,6 @@ section {
   opacity: 1;
 }
 
-/* ===== Lightbox Modal (Expanded Image View) ===== */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
@@ -815,7 +801,6 @@ section {
   margin: 0;
 }
 
-/* ===== Experience / Educational Tour Timeline (6 Stops + Certificate) ===== */
 .timeline {
   position: relative;
   display: flex;
@@ -936,7 +921,6 @@ section {
   margin-bottom: 1.15rem;
 }
 
-/* Certificate Card */
 .certificate-card {
   margin-top: 2.5rem;
   max-width: 920px;
@@ -992,7 +976,6 @@ section {
   margin-bottom: 1.15rem;
 }
 
-/* ===== Photo Storage Gallery ===== */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1053,7 +1036,6 @@ section {
   color: rgba(255, 255, 255, 0.78);
 }
 
-/* Skills Section with Logos */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1110,7 +1092,6 @@ section {
   font-size: 1.15rem;
 }
 
-/* Projects Grid & Empty State */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1218,7 +1199,6 @@ section {
   text-decoration: underline;
 }
 
-/* Contact & Social Buttons */
 .contact-text {
   color: var(--text-muted);
   max-width: 540px;
@@ -1263,7 +1243,6 @@ section {
   display: block;
 }
 
-/* Crisp dark-on-light contrast when switching to Light Mode */
 [data-theme='light'] .btn-social.github {
   background: #0f172a;
   color: #ffffff;
@@ -1285,7 +1264,6 @@ section {
   box-shadow: 0 4px 16px rgba(24, 119, 242, 0.28);
 }
 
-/* Footer */
 .footer {
   text-align: center;
   padding: 3rem 1rem;
@@ -1318,7 +1296,6 @@ section {
   }
 }
 
-/* ===== iPhone 13 Mobile Polish ===== */
 @media (max-width: 768px) {
   .navbar {
     padding: calc(0.85rem + env(safe-area-inset-top)) 1.25rem 0.85rem;
@@ -1442,6 +1419,7 @@ section {
   .gallery-overlay h3 {
     font-size: 0.76rem;
     display: -webkit-box;
+    line-clamp: 1;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
