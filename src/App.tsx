@@ -191,6 +191,7 @@ export default function App() {
   const [showLoader, setShowLoader] = useState(true);
   const [loaderExiting, setLoaderExiting] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
+  const [contentEntered, setContentEntered] = useState(false);
 
   const [typedText, setTypedText] = useState('');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -203,6 +204,7 @@ export default function App() {
   useEffect(() => {
     const exitTimer = setTimeout(() => {
       setLoaderExiting(true);
+      setContentEntered(true);
     }, 2200);
 
     const removeTimer = setTimeout(() => {
@@ -570,7 +572,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className={`main-content ${loaderExiting ? 'entered' : ''}`}>
+      <main className={`main-content ${contentEntered ? 'entered' : ''}`}>
         <section id="home" className="hero reveal-on-scroll is-visible">
           <div className="hero-content">
             <div className="hero-text">
